@@ -1,83 +1,106 @@
-# Hand-Vision-Perception-System
-手部视觉感知系统   Hand Vision Perception System
+<div align="center">
 
-手部视觉感知系统（核心是通过视觉传感器+算法，精准捕捉手部**姿态、动作、位置、纹理**甚至微小形变，实现“手-机/设备/环境”的无接触、高精度交互），其应用场景覆盖工业、消费电子、医疗、安防等多领域，核心围绕“精准交互、高效检测、安全作业”三大核心需求展开，具体可分为以下几类，每类均包含核心场景+落地逻辑：
+# Hand Vision Perception System
 
-<p align="center">  
-  <img src="pictures/手部视觉感知系统.jpg" width="600"/>
-   
-### 一、工业制造领域（核心需求：高精度、高稳定性、替代人工）
-这是手部视觉感知系统最成熟的应用场景，核心解决“人工操作精度不足、高危环境作业、批量检测效率低”的问题，适配自动化生产线全流程。
-1.  精密装配与抓取：适配3C电子（手机屏幕贴合、芯片插件）、汽车零部件（微小螺丝拧紧、线束对接）、航空航天（精密零件装配），通过感知手部（或机械臂模拟手）的姿态、指尖力度反馈（视觉+力觉融合），实现毫米级精准抓取、装配，避免人工操作的偏差的损耗；
-2.  手部作业合规检测：针对化工、电力、矿山等高危行业，实时感知操作人员手部是否佩戴合规防护装备（手套、绝缘手套）、是否做出违规动作（如触碰高压部件、违规拆卸设备），一旦违规立即触发报警，规避安全事故；
-3.  产品缺陷视觉检测：通过感知手部握持的工件（如五金件、塑料件），快速识别工件表面划痕、裂纹、毛刺等缺陷，同时捕捉手部操作轨迹，判断操作流程是否合规，兼顾“产品质检+作业规范管控”。
+**开源手部视觉感知与无接触人机交互系统**  
+3D 打印可调式嵌入式相机支架 · 实时手部姿态与动作捕捉 · 面向灵巧手遥操作与多场景人机协作
 
-### 二、消费电子与智能家居（核心需求：便捷交互、沉浸式体验）
-聚焦“无接触、自然交互”，替代传统按键、触控，适配日常高频使用场景，降低交互门槛，提升体验感。
-1.  智能终端无接触交互：手机、平板、电脑、智能电视的手势控制，比如挥手解锁、隔空滑动屏幕、手势调节音量/亮度，无需触碰屏幕即可操作（适配湿手、脏手场景，如厨房做饭时操作智能屏）；
-2.  智能家居场景联动：通过手部姿态指令控制全屋设备，比如抬手开灯、握拳关窗帘、手势调节空调温度，实现“手控万物”的沉浸式智能体验，适配老人、小孩等不熟悉APP操作的人群；
-3.  VR/AR沉浸式交互：在VR游戏、AR办公场景中，感知用户手部实时姿态、动作，实现虚拟场景中的“伸手抓取、挥手操作、手势建模”，打破传统手柄的操作限制，让虚拟交互更自然（如VR游戏中挥手打怪、AR设计中抬手拖拽模型）。
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59f00.svg)](./LICENSE)
+[![Status](https://img.shields.io/badge/Status-Hardware%20Demo%20%26%20Iterating-2563eb.svg)](#系统链路架构)
+[![Companion](https://img.shields.io/badge/Companion-Multi--Finger%20Dexterous%20Hand-0f766e.svg)](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator)
+[![Ecosystem](https://img.shields.io/badge/MOOC2.AI-张工的车库-7c3aed.svg)](https://mooc2.ai)
 
-### 三、医疗健康领域（核心需求：高精度、无菌化、辅助诊疗）
-适配医疗场景的“无菌要求、精准操作、康复监测”，分为诊疗辅助、康复训练两大核心场景，兼顾医生操作便捷性与患者康复效率。
-1.  手术辅助与无菌操作：微创手术中，通过视觉感知医生手部姿态、动作轨迹，辅助引导手术器械精准定位（如腹腔镜手术中，同步手部动作控制器械移动），同时检测医生手部是否脱离无菌区域、是否佩戴无菌手套，规避术中感染；
-2.  手部康复评估与训练：针对中风、脑瘫、手部外伤术后患者，实时感知患者手部的关节活动度、抓握力度、动作协调性，生成个性化康复评估报告，同时通过引导患者做出指定手部动作（如握拳、伸指），辅助完成康复训练，实时反馈训练效果；
-3.  远程医疗交互：远程问诊中，通过手部视觉感知，让医生清晰看到患者手部的症状（如皮疹、肿胀、畸形），同时感知患者手部动作（如抬手、握拳），判断肢体活动能力，替代线下面诊的手部检查，提升远程诊疗的精准度。
+**简体中文** | [English](./README_EN.md)
 
-### 四、安防与公共服务（核心需求：身份识别、安全管控、便捷服务）
-聚焦“快速识别、安全防控、便民服务”，适配公共场景的高频需求，兼顾安全性与便捷性。
-1.  手部生物特征识别：替代指纹识别（适配指纹磨损、脏污场景），通过感知手部纹理、掌纹、指节形状，实现身份精准核验，适配门禁、地铁安检、银行取款等场景，快速完成身份认证，提升通行/办理效率；
-2.  公共场景安全管控：在机场、火车站、商场等人员密集场所，感知手部是否携带违禁物品（如刀具、易燃易爆物品）、是否做出危险动作（如挥拳、抛掷物品），实时预警，辅助安保人员快速处置；
-3.  便民服务交互：政务大厅、银行自助机、医院自助终端，通过手部手势操作（如挥手切换界面、握拳确认办理），无需触碰终端屏幕（规避交叉感染），适配老人、小孩及疫情防控场景，提升便民服务体验。
+</div>
 
-### 五、特殊场景与新兴领域（核心需求：适配极端环境、创新交互）
-覆盖小众但高价值场景，依托手部视觉感知的“灵活性、抗干扰性”，解决特殊场景的交互/检测难题。
-1.  水下作业辅助：潜水员水下作业时，通过防水视觉传感器感知手部姿态，实现与水面控制台的手势交互（如抬手表示正常、握拳表示请求支援），同时检测手部是否佩戴防水装备、作业动作是否合规，规避水下作业风险；
-2.  手语实时翻译：通过感知听障人士的手部手语动作，实时转化为文字/语音，适配日常沟通、政务办理、校园交流等场景，打破听障人士与健全人的沟通壁垒；
-3.  机器人协作交互：工业协作机器人、服务机器人与人类协同作业时，通过感知人类手部姿态、动作，判断人类的操作意图（如抬手示意机器人停止、挥手示意机器人移动），实现“人-机”安全、高效协作，避免机器人误操作。
-   
-所有场景均围绕“视觉捕捉→算法解析→指令执行/反馈”的核心逻辑，落地的关键的是“抗干扰性”（如强光、油污、遮挡场景下的精准感知）和“精度适配”（工业需毫米级、消费电子需厘米级、医疗需亚毫米级）；未来还会延伸至元宇宙、仿生机器人、智能穿戴等领域，进一步拓宽“手部感知+交互”的边界。
+---
 
-The hand visual perception system (the core of which is to precisely capture hand **posture, movement, position, texture** and even minute deformations through visual sensors and algorithms, achieving non-contact, high-precision interaction between "hand-device/environment") has application scenarios covering multiple fields such as industry, consumer electronics, healthcare, and security. It focuses on three core demands: "precise interaction, efficient detection, and safe operation". Specifically, it can be classified into the following categories, each including core scenarios and implementation logic: 
+<p align="center">
+  <img src="./pictures/手部视觉感知系统.jpg" alt="手部视觉感知系统硬件采集支架" width="640"/>
+</p>
 
-### I. Industrial Manufacturing Field (Core Requirements: High Precision, High Stability, Replacing Manual Labor)
-This is the most mature application scenario for hand visual perception systems, addressing the core issues of "insufficient manual operation precision, high-risk environment operations, and low efficiency in batch inspection", and is suitable for the entire process of automated production lines.
-1. Precision Assembly and Grasping: Applicable to 3C electronics (such as phone screen bonding, chip insertion), automotive parts (such as tightening tiny screws, connecting wire harnesses), aerospace (such as precise parts assembly), by perceiving the hand's (or mechanical arm simulating a hand) posture and fingertip force feedback (visual + force sensing integration), achieving millimeter-level precise grasping and assembly, avoiding deviations and losses caused by manual operations.
-2. Hand Operation Compliance Inspection: For high-risk industries such as chemical, power, and mining, it can real-time perceive whether the operator's hands are wearing compliant protective equipment (such as gloves, insulating gloves) and whether they are making any non-compliant actions (such as touching high-voltage components, unauthorized disassembly of equipment). Once a violation is detected, an alarm is immediately triggered to prevent safety accidents.
-3. Visual Inspection of Product Defects: By perceiving the workpiece held by the hand (such as metal parts, plastic parts), it can quickly identify surface defects such as scratches, cracks, and burrs on the workpiece, while capturing the hand's operation trajectory to determine if the operation process is compliant, thus integrating "product quality inspection and operation standard control". 
+## 项目简介
 
-### II. Consumer Electronics and Smart Home (Core Demands: Convenient Interaction, Immersive Experience)
-Focusing on "contactless and natural interaction", it replaces traditional buttons and touch screens, adapts to daily high-frequency usage scenarios, lowers interaction barriers, and enhances the experience.
-1. Contactless interaction for smart terminals: Gesture control for mobile phones, tablets, computers, and smart TVs, such as waving to unlock, swiping the screen in the air, and adjusting volume/brightness with gestures, allowing operation without touching the screen (suitable for wet or dirty hands, such as operating a smart screen while cooking in the kitchen).
-2. Smart home scene linkage: Control all home devices through hand gestures, such as raising a hand to turn on the lights, clenching a fist to close the curtains, and adjusting the air conditioner temperature with gestures, achieving an immersive intelligent experience of "controlling everything with hands", suitable for the elderly, children, and others who are not familiar with app operations.
-3. Immersive interaction in VR/AR: In VR games and AR office scenarios, it perceives the user's real-time hand posture and movements, enabling "reaching out to grab, waving to operate, and gesture modeling" in virtual scenes, breaking the operational limitations of traditional controllers and making virtual interaction more natural (such as waving to attack monsters in VR games or raising a hand to drag models in AR design). 
+**Hand-Vision-Perception-System（手部视觉感知系统）** 是由 **墨刻具身工场 · 张工的车库 · [MOOC2.AI](https://mooc2.ai)** 开源的手部视觉姿态捕捉与无接触交互原型项目（基于 **MIT 协议** 开源）。
 
-### III. Medical and Health Field (Core Requirements: High Precision, Sterility, and Assisted Diagnosis and Treatment)
-Adapted to the "sterility requirements, precise operation, and rehabilitation monitoring" of medical scenarios, it is divided into two core scenarios: diagnosis and treatment assistance and rehabilitation training, taking into account the convenience of doctors' operations and the efficiency of patients' rehabilitation.
-1. Surgical Assistance and Sterile Operation: In minimally invasive surgeries, it perceives the doctor's hand posture and movement trajectory through visual perception, assisting in guiding surgical instruments to precise positioning (for example, in laparoscopic surgery, synchronizing hand movements to control the movement of instruments), while detecting whether the doctor's hands have left the sterile area or if they are wearing sterile gloves, to avoid intraoperative infections.
-2. Hand Rehabilitation Assessment and Training: For patients with stroke, cerebral palsy, or post-hand injury, it real-time perceives the joint range of motion, grip strength, and movement coordination of the patient's hand, generating personalized rehabilitation assessment reports. At the same time, it guides patients to perform designated hand movements (such as making a fist, extending fingers) to assist in completing rehabilitation training and provides real-time feedback on training effects.
-3. Remote Medical Interaction: In remote consultations, through hand visual perception, it enables doctors to clearly see the patient's hand symptoms (such as rashes, swelling, deformities), and simultaneously perceive the patient's hand movements (such as raising the hand, making a fist), to assess limb mobility, replacing the hand examination in face-to-face consultations and enhancing the accuracy of remote diagnosis and treatment. 
+系统通过 **轻量化 3D 打印多关节可调相机支架 + 嵌入式微型视觉模组** 对人手关键点姿态、手指开合动作与空间位置进行实时捕捉与算法解析，可用于驱动 [`Multi-Finger-Dexterous-Manipulator`](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator) 等灵巧操作手实现视觉遥操作映射，或面向无接触人机协作交互场景。
 
-### IV. Security and Public Services (Core Demands: Identity Verification, Security Control, Convenient Services)
-Focusing on "rapid identification, security prevention and control, and convenient services", it caters to the high-frequency demands of public scenarios, balancing security and convenience.
-1. Hand Biometric Recognition: Replacing fingerprint recognition (suitable for scenarios where fingerprints are worn or dirty), it achieves precise identity verification by perceiving hand textures, palm prints, and knuckle shapes. It is applicable to scenarios such as access control, subway security checks, and bank withdrawals, enabling quick identity authentication and enhancing passage/processing efficiency.
-2. Security Control in Public Scenarios: In crowded places like airports, railway stations, and shopping malls, it detects whether hands carry prohibited items (such as knives, flammable and explosive substances) or perform dangerous actions (such as punching, throwing objects), providing real-time alerts to assist security personnel in rapid response.
-3. Interactive Convenient Services: In government service halls, bank self-service machines, and hospital self-service terminals, hand gestures (such as waving to switch interfaces, clenching fists to confirm transactions) are used for operation without touching the terminal screens (avoiding cross-infection), suitable for elderly people, children, and epidemic prevention scenarios, enhancing the experience of convenient services. 
+<p align="center">
+  <img src="./pictures/手部视觉感知系统.gif" alt="手部视觉感知系统实时追踪演示" width="460"/>
+</p>
 
-### V. Special Scenarios and Emerging Fields (Core Requirements: Adaptation to Extreme Environments, Innovative Interaction)
-Covering niche but high-value scenarios, relying on the "flexibility and anti-interference" of hand visual perception to solve interaction/detection challenges in special scenarios.
-1. Underwater operation assistance: When divers are working underwater, waterproof visual sensors perceive hand gestures to enable gesture interaction with the surface control console (such as raising a hand to indicate normal operation and making a fist to request support), while also detecting whether the hands are wearing waterproof equipment and whether the operation actions are compliant, to avoid underwater operation risks.
-2. Real-time sign language translation: By perceiving the hand gestures of deaf people, it is translated into text/speech in real time, suitable for daily communication, government affairs handling, campus exchanges, etc., breaking down the communication barriers between deaf people and the hearing.
-3. Human-robot collaborative interaction: When industrial collaborative robots and service robots work with humans, by perceiving human hand gestures and movements, it can determine human operation intentions (such as raising a hand to indicate the robot to stop and waving a hand to indicate the robot to move), achieving safe and efficient "human-robot" collaboration and avoiding robot misoperation. 
+---
 
-All scenarios revolve around the core logic of "visual capture → algorithmic analysis → instruction execution/feedback". The key to implementation lies in "anti-interference" (such as precise perception in strong light, oil stains, and occlusion scenarios) and "precision adaptation" (industrial applications require millimeter-level accuracy, consumer electronics need centimeter-level accuracy, and medical applications demand sub-millimeter-level accuracy). In the future, it will also extend to fields such as the metaverse, bionic robots, and smart wearables, further expanding the boundaries of "hand perception + interaction".
+## 系统链路架构
 
-<p align="center">  
-  <img src="pictures/手部视觉感知系统.gif" width="400"/>
+```mermaid
+flowchart LR
+    CAM["嵌入式视觉采集支架<br/>3D 打印多关节支架 + 相机模组"] -->|实时图像帧| ALGO["视觉姿态解析<br/>手部关键点 / 关节角 / 手势识别"]
+    ALGO -->|角度映射与滤波| OUT1["灵巧手遥操作<br/>Multi-Finger-Dexterous-Manipulator"]
+    ALGO -->|无接触交互指令| OUT2["人机协作 / 智能终端 / VR-AR 交互"]
+```
 
-## 致谢
-感谢项目组成员田宇鑫在项目迭代与数据处理中做出的贡献，感谢张东老师在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+---
 
-## 加入社区
-<p align="center">  
-  <img src="QQ群/QQ群.png" width="400"/>
+## 核心应用场景矩阵
+
+| 应用领域 | 典型场景 | 核心技术指标 |
+|---|---|---|
+| **工业制造与协作机器人** | 精密装配手势示教、高危作业防护合规检测、人机协作手势启停 | 抗油污/强光干扰、毫米级姿态精度 |
+| **具身智能与灵巧手映射** | 无穿戴式视觉遥操作驱动五指灵巧手，低成本采集灵巧操作示范数据 | 低延迟实时帧率、手指关节角连续映射 |
+| **消费电子与 XR 交互** | 隔空手势控屏、智能家居免触控联动、VR/AR 虚拟抓取与交互 | 轻量化部署、自然零学习成本 |
+| **医疗康复与公共服务** | 无菌手术室免接触控制、术后手部关节活动度康复评估、手语实时翻译 | 高稳定性、卫生无接触交互 |
+
+---
+
+## 目录结构与开源进度
+
+```text
+Hand-Vision-Perception-System/
+├── pictures/
+│   ├── 手部视觉感知系统.jpg    # 3D 打印相机支架与嵌入式模组实物图
+│   └── 手部视觉感知系统.gif    # 实时手部追踪效果演示
+├── QQ群/
+│   └── QQ群.png               # 开源社区交流群二维码
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE                    # MIT 开源许可证
+```
+
+> [!NOTE]
+> 当前仓库已公开硬件原型展示图与动态追踪效果，3D 打印相机支架 STL/STEP 模型与视觉识别/串口映射代码正在整理完善并将陆续开源上传。
+
+---
+
+## MOOC2.AI · 墨刻具身工场开源生态
+
+| 类别 | 开源仓库 | 简介 |
+|---|---|---|
+| 参数化 CAD & 仿真 | [AISCAD](https://github.com/zhangdong-cheku/AISCAD) | 开源参数化 3D CAD、`.scadz` 多零件拆装、MuJoCo/Rapier 物理仿真、FEM 与离线 AI 建模工作台 |
+| 感知与遥操作 | **[Hand-Vision-Perception-System](https://github.com/zhangdong-cheku/Hand-Vision-Perception-System)** | **本项目**：手部视觉姿态感知与无接触人机交互系统 |
+| 感知与遥操作 | [Embodied_Perception_Head](https://github.com/zhangdong-cheku/Embodied_Perception_Head) | 仿生多舵机具身感知头 |
+| 感知与遥操作 | [Embodied_Learning_Operator](https://github.com/zhangdong-cheku/Embodied_Learning_Operator) | 4 路 AS5600 具身学习操控器 |
+| 感知与遥操作 | [Robotic-Arm-Teleoperation-System](https://github.com/zhangdong-cheku/Robotic-Arm-Teleoperation-System) | 机械臂远程遥操作系统 |
+| 末端执行器 | [Multi-Finger-Dexterous-Manipulator](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator) | 10 舵机五指灵巧操作手（推荐与本视觉系统配对联调） |
+| 末端执行器 | [Rotary_Gripper_EE](https://github.com/zhangdong-cheku/Rotary_Gripper_EE) | 旋转手腕开合夹爪末端执行器 |
+| 机械臂与关节 | [6-DOF_Articulated_Robot_ArmV1](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1) | 低成本 3D 打印六自由度关节式机械臂 |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V1](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V1) | 70.115:1 行星摆线复合减速机 |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V2](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2) | 225:1 双摆线关节执行器 |
+| 机械臂与关节 | [MOOC2_ROBOT](https://github.com/zhangdong-cheku/MOOC2_ROBOT) | 木克兔桌面具身机械臂 |
+| 移动与整机平台 | [VLS-AGV](https://github.com/zhangdong-cheku/VLS-AGV) | 垂直滑台自主机器人小车 |
+| 移动与整机平台 | [Dual-Arm_Wheeled_Robot](https://github.com/zhangdong-cheku/Dual-Arm_Wheeled_Robot) | 双臂轮式具身机器人整机路线图 |
+
+---
+
+## 致谢与社区
+
+感谢项目组成员 **田宇鑫** 在硬件原型搭建与视觉追踪数据处理中的贡献，感谢 **张冬老师** 在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+
+<p align="center">
+  <img src="./QQ群/QQ群.png" alt="开源社区交流 QQ 群二维码" width="320"/>
+</p>
+
+## 开源协议
+
+本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
