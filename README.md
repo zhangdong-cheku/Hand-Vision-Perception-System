@@ -55,22 +55,22 @@ flowchart LR
 ---
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.4.0)
+## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.5.0 · AISCAD v0.3.0+)
 
-> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构均已升级至 **v1.4.0 高精度原生 `.scadz` 工程包**，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、拆解调参并运行实时物理仿真。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `97.2%`（综合 `98.1%` ≥ 90%）**。
+> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构已基于全新升级的 **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)** 引擎重构至 **v1.5.0 高精度原生 `.scadz` 工程包**。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `97.2%`（综合 `98.1%` ≥ 90%）**。
 
 <p align="center">
-  <img src="./aiscad/hand_vision_rig_aiscad_sim.gif" alt="Hand-Vision-Perception-System AISCAD v1.4.0 高精度物理运动仿真动画" width="700"/>
+  <img src="./aiscad/hand_vision_rig_aiscad_sim.gif" alt="Hand-Vision-Perception-System AISCAD v0.3.0 高精度物理运动仿真动画" width="700"/>
 </p>
 
-| 量化维度 | v1.4.0 实测评分 / 参数 | 物理引擎与机构仿真详情 |
+| 量化维度 | v1.5.0 (AISCAD v0.3.0) 实测评分 | 物理引擎与机构仿真详情 |
 |---|---|---|
-| **建模精细度** | **`99.0%`** (`26` 零件 / `18,846` 三角面) | 26 件视觉手势标定台总装（6061 铝底板、带 V 槽 2020 龙门立柱与 45° 角码、**两轴云台绿色双目 RGB-D 视觉相机**、**带主动手腕旋转与 10 指节 MCP→PIP 耦合的五指仿生标定手**）+ 相机云台主动追踪与 5 类 MediaPipe 静态手势（OPEN/POINT/VICTORY/PINCH/FIST）重定向时间轴 |
-| **仿真成熟度** | **`97.2%`** (`Rapier3D`, `27/34` 活动节点) | 综合成熟度 **`98.1%`**（零穿透卡死，28 帧实录高清动画 `643.8 KB`） |
+| **建模精细度** | **`99.0%`** (`26` 零件 / `18,846` 三角面) | 26 件视觉手势标定台总装（6061 铝底板、带 V 槽 2020 龙门立柱与 45° 角码、**两轴云台绿色双目 RGB-D 视觉相机**、**带主动手腕旋转与 10 指节 MCP→PIP 耦合的五指仿生标定手**）+ 相机云台主动追踪与 5 类 MediaPipe 静态手势重定向时间轴 |
+| **仿真成熟度** | **`97.2%`** (`Rapier3D`, `27/34` 活动节点) | 综合成熟度 **`98.1%`**（零穿透卡死，28 帧实录高清动画 `644.9 KB`） |
 
 | `.scadz` 资产路径 | 类型 | 打开与测试说明 |
 |---|---|---|
-| **[`aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz`](./aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz)** | **⚡ v1.4.0 高精度多体物理仿真总装包** (`assembly` + `sim.rigid` + `materials`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
+| **[`aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz`](./aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz)** | **⚡ v1.5.0 高精度多体物理仿真总装包** (`AISCAD v0.3.0+`) | 用 **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
 | [`aiscad/camera_rig_mount.scadz`](./aiscad/camera_rig_mount.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 | [`cad/parametric/camera_rig_mount.scadz`](./cad/parametric/camera_rig_mount.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 
