@@ -60,6 +60,22 @@ The repository currently showcases the physical camera rig and live tracking dem
 
 ---
 
+## Complete Engineering Suite & Turnkey Solution
+
+This repository ships with **optimized firmware/code, AISCAD-compatible parametric CAD, bilingual system specs, a turnkey reproduction guide, machine-readable BOM, and automated `pytest` tests**:
+
+| Deliverable | Path | Highlights |
+|---|---|---|
+| **English System Spec** | [`docs/SYSTEM_SPEC_EN.md`](./docs/SYSTEM_SPEC_EN.md) | Architecture, mechanical/electrical budgets, protocol & troubleshooting |
+| **中文系统技术说明** | [`docs/SYSTEM_SPEC_ZH.md`](./docs/SYSTEM_SPEC_ZH.md) | Full Chinese technical specification |
+| **Turnkey Full Solution** | [`docs/FULL_SOLUTION_EN.md`](./docs/FULL_SOLUTION_EN.md) / [中文](./docs/FULL_SOLUTION_ZH.md) | Sourcing, slicing profile, assembly, staged power-up & acceptance checks |
+| **Design & Code Optimization** | [`docs/DESIGN_OPTIMIZATION.md`](./docs/DESIGN_OPTIMIZATION.md) | Tolerances, DFM, power/EMI design & firmware/SDK upgrades |
+| **Parametric CAD (`.scad`)** | [`cad/parametric/camera_rig_mount.scad`](./cad/parametric/camera_rig_mount.scad) | Opens directly in [AISCAD](https://github.com/zhangdong-cheku/AISCAD) for tuning & simulation |
+| **Machine-Readable BOM** | [`bom/BOM.csv`](./bom/BOM.csv) | Clean UTF-8 CSV ready for spreadsheets & sourcing |
+| **Python SDK & Unit Tests** | [`software/hand_retargeting.py`](./software/hand_retargeting.py) · [`tests/test_hand_retargeting.py`](./tests/test_hand_retargeting.py) | Run `pytest -v tests/test_hand_retargeting.py` |
+
+---
+
 ## Acknowledgments & Community
 
 Thanks to **Yuxin Tian (田宇鑫)** for hardware prototyping and visual tracking development, **Prof. Dong Zhang (张冬)** for technical guidance, and all team members.
