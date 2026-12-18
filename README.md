@@ -54,6 +54,29 @@ flowchart LR
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `Rapier3D` `22` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/hand_vision_rig_aiscad_sim.gif" alt="Hand-Vision-Perception-System AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz`](./aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/camera_rig_mount.scadz`](./aiscad/camera_rig_mount.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad/parametric/camera_rig_mount.scadz`](./cad/parametric/camera_rig_mount.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 新增端到端视觉手部追踪程序 [`software/hand_tracking_demo.py`](./software/hand_tracking_demo.py)：支持 USB 摄像头 / ESP32-CAM MJPEG 流 + MediaPipe 21 关键点实时串口驱动灵巧手，并支持无摄像头 `--dry-run` 合成演示。
+- 升级 [`software/hand_retargeting.py`](./software/hand_retargeting.py)：新增 **拇指双自由度（外展 + 屈曲）映射**、**张开/握拳两步个人手型标定 (`HandCalibration`)** 与 **5 类静态手势指令识别 (`OPEN/FIST/PINCH/POINT/VICTORY`)**。
+- 编译导出 2020 铝型材相机云台支架打印件 [`cad/stl/camera_rig_mount.stl`](./cad/stl/camera_rig_mount.stl)。
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## 目录结构与开源进度
 
 ```text

@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz`](./aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/hand_vision_rig_aiscad_sim.gif`](./aiscad/hand_vision_rig_aiscad_sim.gif)。
+- 新增端到端视觉手部追踪程序 [`software/hand_tracking_demo.py`](./software/hand_tracking_demo.py)：支持 USB 摄像头 / ESP32-CAM MJPEG 流 + MediaPipe 21 关键点实时串口驱动灵巧手，并支持无摄像头 `--dry-run` 合成演示。
+- 升级 [`software/hand_retargeting.py`](./software/hand_retargeting.py)：新增 **拇指双自由度（外展 + 屈曲）映射**、**张开/握拳两步个人手型标定 (`HandCalibration`)** 与 **5 类静态手势指令识别 (`OPEN/FIST/PINCH/POINT/VICTORY`)**。
+- 编译导出 2020 铝型材相机云台支架打印件 [`cad/stl/camera_rig_mount.stl`](./cad/stl/camera_rig_mount.stl)。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade

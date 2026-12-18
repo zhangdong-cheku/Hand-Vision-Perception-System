@@ -87,3 +87,26 @@ Thanks to **Yuxin Tian (田宇鑫)** for hardware prototyping and visual trackin
 ## License
 
 Released under the **[MIT License](./LICENSE)**. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [CHANGELOG.md](./CHANGELOG.md).
+
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `Rapier3D` `22`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/hand_vision_rig_aiscad_sim.gif" alt="Hand-Vision-Perception-System AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz`](./aiscad/Hand_Vision_Rig_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/camera_rig_mount.scadz`](./aiscad/camera_rig_mount.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad/parametric/camera_rig_mount.scadz`](./cad/parametric/camera_rig_mount.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Added end-to-end visual tracking CLI [`software/hand_tracking_demo.py`](./software/hand_tracking_demo.py) supporting webcam / ESP32-CAM MJPEG + MediaPipe -> serial streaming and hardware-free `--dry-run`.
+- Enhanced [`software/hand_retargeting.py`](./software/hand_retargeting.py) with **2-DOF thumb abduction/flexion**, **2-step user hand calibration**, and **5-gesture classification (`OPEN/FIST/PINCH/POINT/VICTORY`)**.
+- Compiled printable 2020 V-slot camera bracket [`cad/stl/camera_rig_mount.stl`](./cad/stl/camera_rig_mount.stl).
+
+---
+<!-- AISCAD_SECTION_END -->
